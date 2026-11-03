@@ -23,6 +23,10 @@ Open `http://127.0.0.1:8000`.
 
 ## Building and previewing
 
+The app version is defined in `react_app/package.json`; the footer reads it
+directly. To bump the minor version and synchronize npm's lockfile, run
+`mise x -- npm version minor --no-git-tag-version` from `react_app/`.
+
 From the repository root, install the dependencies and build the app with:
 
 ```sh
@@ -36,6 +40,19 @@ mise x -- npm run build
 repository selects Node.js 26 in `.node-version`. To serve the production build
 locally, run `mise x -- npm run preview` from `react_app/` and open
 `http://127.0.0.1:8000`.
+
+## Appearance
+
+The site follows the system light/dark setting by default, including changes
+while the page is open. The small Theme selector in the footer offers System,
+Light, and Dark; explicit choices are saved in browser storage and applied
+before the page paints.
+
+In dark mode, dictionary scans use a CSS filter to show warm light ink on a
+charcoal background. The softened inversion preserves antialiasing and faint
+strokes without thresholding or generating duplicate image assets. Light mode
+and “open full page” show the original scans. Image comfort and legibility should
+still be checked with readers on their own displays before tuning the filter.
 
 ## Deploying
 

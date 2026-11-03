@@ -10,7 +10,7 @@ const DomainNotice = () => {
   if (!onLegacyDomain && !arrivedFromLegacyDomain) return null;
 
   return (
-    <aside className="mt-4 rounded bg-blue-50 px-3 py-2 text-center text-md text-blue-900">
+    <aside className="mt-4 rounded bg-notice px-3 py-2 text-center text-md text-notice-ink">
       As of October 2026, Gregg Shorthand Dictionary has moved to{' '}
       <a className="font-bold underline" href="https://greggdict.com">
         greggdict.com

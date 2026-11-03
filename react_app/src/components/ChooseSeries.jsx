@@ -24,7 +24,7 @@ const ChooseSeries = ({ series, curSeries, onChoose }) => {
   return (
     <div className="relative inline-block flex-initial">
       <button
-        className="inline-flex justify-center w-full rounded-md border-2 border-gray-900 pl-2 pr-1 py-2 bg-white text-sm"
+        className="inline-flex justify-center w-full rounded-md border-2 border-edge pl-2 pr-1 py-2 bg-surface text-sm"
         onClick={() => setShowDropdown(s => !s)}
         ref={button}
       >
@@ -45,19 +45,19 @@ const ChooseSeries = ({ series, curSeries, onChoose }) => {
 
       <div
         className={
-          'origin-top-right absolute right-0 mt-1 w-56 rounded-md shadow-lg bg-white z-40 transition ease-out ' +
+          'origin-top-right absolute right-0 mt-1 w-56 rounded-md shadow-lg bg-surface z-40 transition ease-out ' +
           (showDropdown
             ? 'transform opacity-100 duration-150 scale-100'
             : 'transform opacity-0 duration-75 scale-95 pointer-events-none')
         }
         ref={dropdown}
       >
-        <div className="rounded-md bg-white shadow-xs">
+        <div className="rounded-md bg-surface shadow-xs">
           <div className="py-1">
             {series.map(s => (
               <button
                 href="#"
-                className="block px-3 py-2 w-full text-left leading-6 hover:bg-gray-100"
+                className="block px-3 py-2 w-full text-left leading-6 hover:bg-hover"
                 onClick={() => {
                   onChoose(s);
                   setShowDropdown(false);
@@ -79,7 +79,7 @@ const ChooseSeries = ({ series, curSeries, onChoose }) => {
                       fillRule="evenodd"
                       clipRule="evenodd"
                       d="M16.7071 5.29289C17.0976 5.68342 17.0976 6.31658 16.7071 6.70711L8.70711 14.7071C8.31658 15.0976 7.68342 15.0976 7.29289 14.7071L3.29289 10.7071C2.90237 10.3166 2.90237 9.68342 3.29289 9.29289C3.68342 8.90237 4.31658 8.90237 4.70711 9.29289L8 12.5858L15.2929 5.29289C15.6834 4.90237 16.3166 4.90237 16.7071 5.29289Z"
-                      fill="#4A5568"
+                      fill="currentColor"
                     />
                   </svg>
                 </span>

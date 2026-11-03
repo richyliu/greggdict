@@ -20,7 +20,7 @@ const FAQ = () => (
   <div>
     <h2
       id="faq"
-      className="px-1 pt-2 my-2 sm:my-3 text-3xl border-b border-gray-600 font-light"
+      className="px-1 pt-2 my-2 sm:my-3 text-3xl border-b border-muted font-light"
     >
       FAQ
     </h2>

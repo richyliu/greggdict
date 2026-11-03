@@ -1,16 +1,93 @@
 @import "tailwindcss";
 
 @theme {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-hover: var(--hover);
+  --color-muted: var(--muted);
+  --color-edge: var(--edge);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-notice: var(--notice);
+  --color-notice-ink: var(--notice-ink);
   --font-sans: "Roboto", sans-serif;
 }
 
+
+:root {
+  color-scheme: light;
+  --page: #fff;
+  --ink: #171717;
+  --surface: #fff;
+  --field: #e5e7eb;
+  --hover: #f3f4f6;
+  --muted: #4b5563;
+  --edge: #111827;
+  --action: #111827;
+  --action-ink: #fff;
+  --notice: #eff6ff;
+  --notice-ink: #1e3a8a;
+  --scan-filter: none;
+}
+
+/* With no explicit override, CSS follows system changes immediately. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #181c20;
+    --ink: #e6e2d9;
+    --surface: #242a30;
+    --field: #303840;
+    --hover: #38424b;
+    --muted: #b1bac4;
+    --edge: #8995a1;
+    --action: #d5dce3;
+    --action-ink: #181c20;
+    --notice: #233448;
+    --notice-ink: #bfdbfe;
+    --scan-filter: grayscale(1) invert(0.9) sepia(0.15) brightness(0.95);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #181c20;
+  --ink: #e6e2d9;
+  --surface: #242a30;
+  --field: #303840;
+  --hover: #38424b;
+  --muted: #b1bac4;
+  --edge: #8995a1;
+  --action: #d5dce3;
+  --action-ink: #181c20;
+  --notice: #233448;
+  --notice-ink: #bfdbfe;
+  --scan-filter: grayscale(1) invert(0.9) sepia(0.15) brightness(0.95);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* Keep scan geometry and antialiasing; soften inverted ink instead of clipping
+   faint strokes with a contrast threshold. Originals remain downloadable. */
+.dictionary-scan {
+  filter: var(--scan-filter);
+}
+
+:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
 
 /* Source: http://tholman.com/github-corners/ */
 .github-corner svg {
   width: 80px;
   height: 80px;
-  fill: #151513;
-  color: #fff;
+  fill: var(--ink);
+  color: var(--page);
   position: absolute;
   top: 0;
   border: 0;
@@ -54,7 +131,7 @@
 .spinner > div {
   width: 18px;
   height: 18px;
-  background-color: #333;
+  background-color: var(--muted);
   border-radius: 100%;
   display: inline-block;
   animation: sk-bouncedelay 1.4s infinite ease-in-out both;

@@ -5,7 +5,7 @@ const SEARCH_LIMIT_INCREMENT = 50;
 
 const SuggestionItem = ({ text, onClick, selected }) => (
   <div
-    className="px-2 py-1 hover:bg-gray-100 cursor-pointer sm:py-2"
+    className="px-2 py-1 hover:bg-hover cursor-pointer sm:py-2"
     onClick={onClick}
   >
     {selected ? <strong>{text}</strong> : text}
@@ -17,7 +17,7 @@ const SearchSuggestions = ({ suggestions, onClick, selected }) => {
   return (
     <div
       className={
-        'bg-white absolute w-full z-20 shadow-lg rounded transition ease-in-out duration-100 ' +
+        'bg-surface absolute w-full z-20 shadow-lg rounded transition ease-in-out duration-100 ' +
         (suggestions !== null
           ? 'transform opacity-100 scale-100'
           : 'transform opacity-0 scale-95 pointer-events-none')

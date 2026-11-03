@@ -37,7 +37,7 @@ const ImageDisplay = ({ word, isExpanded, image }) => {
   return (
     <div className="max-w-screen overflow-x-auto">
       <div
-        className="relative overflow-hidden border border-black"
+        className="relative overflow-hidden border border-edge"
         style={{
           width: `${displaySize.x}px`,
           height: `${displaySize.y}px`,
@@ -50,7 +50,7 @@ const ImageDisplay = ({ word, isExpanded, image }) => {
                 top: `-${word.y * scale.current - displaySize.y / 2}px`,
                 left: `-${word.x * scale.current - displaySize.offset}px`,
               }}
-              className={'absolute max-w-none ' + (loading ? 'invisible' : '')}
+              className={'dictionary-scan absolute max-w-none ' + (loading ? 'invisible' : '')}
               src={image + '?cachebreaker=' + word.t + word.y}
               onLoad={onImgLoad}
               ref={imgRef}

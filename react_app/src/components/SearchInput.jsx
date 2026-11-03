@@ -29,7 +29,7 @@ const SearchInput = ({
     <div className="flex flex-row items-stretch w-full">
       <div className="flex-auto relative z-30 mr-1 sm:mr-2">
         <input
-          className="p-1 sm:px-2 bg-gray-200 focus:bg-white rounded w-full h-full"
+          className="p-1 sm:px-2 bg-field focus:bg-surface rounded w-full h-full"
           type="text"
           placeholder="Search..."
           autoComplete="off"
@@ -51,7 +51,7 @@ const SearchInput = ({
               role="img"
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 512 512"
-              className="w-4 h-4 text-gray-600"
+              className="w-4 h-4 text-muted"
             >
               <path
                 fill="currentColor"
